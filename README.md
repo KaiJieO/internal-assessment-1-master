@@ -1,0 +1,93 @@
+## user-service
+- Create a table called user
+  - id, string, UUID, primary key
+  - name, string
+  - email, string
+  - password, string
+  - createdAt, timestamp
+  - updatedAt, timestamp
+- Create a table called historyLog
+  - id, string, UUID, primary key
+  - userId, string, UUID, foreign key, link to user table, on delete cascade
+    - 1 user can have many history record
+  - description, text
+  - createdAt, timestamp
+  - updatedAt, timestamp
+- API to create user
+  - Implement proper validator
+  - Create a record in user table
+- API to update user
+  - Implement proper validator
+  - Update user record by id
+  - Create a record in historyLog table
+- API to delete user
+  - Delete a record in user table
+  - Create a record in historyLog table
+- API to update user by id
+  - Update a record in user table
+  - Create a record in historyLog table
+- API to get user by id
+  - Get a record in user table
+- API to get all user
+  - Get all record in user table
+  - Implement proper pagination, follow rule in wiki
+  - Allow sorting
+  - Allow to search user by name , wildcard search
+
+
+## cep-service
+- Create a table called organization
+  - id, string, UUID, primary key
+  - name, string
+  - organizationType, enum, [COMPANY, PARTNERSHIP, SOLE_PROPRIETORSHIP]
+  - businessRegistrationNo, string
+  - establishDate, date
+  - createdAt, timestamp
+  - updatedAt, timestamp
+- Create a table called application
+  - id, string, UUID, primary key
+  - applicationNo, string
+  - agreementId, string nullable
+  - organizationId, string, UUID, foreign key, link to organization table, on delete cascade
+    - 1 organization can have many application
+  - status, enum, [PENDING, APPROVED, REJECTED]
+  - createdAt, timestamp
+  - updatedAt, timestamp
+- Create a table called applicationApplicantDetails
+  - id, string, UUID, primary key
+  - applicationId, string, UUID, foreign key, link to application table, on delete cascade
+    - 1 application can have many applicant details
+  - name, string
+  - email, string
+  - phone, string
+  - createdAt, timestamp
+  - updatedAt, timestamp
+- Create a table called agreement
+  - id, string, UUID, primary key
+  - agreementNo, string
+  - status, enum, [PENDING, APPROVED, REJECTED], default PENDING
+  - applicationId, string, UUID, foreign key, link to application table, on delete cascade
+    - 1 application have 1 agreement
+- API to create organization
+  - Implement proper validator
+  - Create a record in organization table
+  - Call user-service, create user api
+- API to create application
+  - Implement proper validator
+  - Create a record in application table
+- API to get application listing
+  - Implement proper pagination, follow rule in wiki
+  - Allow sorting
+  - Make sure to join organization table
+  - Allow to search application by applicant email, wildcard search
+- API to get application by id
+  - Join organization table
+- API to change application status to REJECTED
+  - Update application status to REJECTED
+- API to delete application by id
+- API to approve application
+  - Update application status to APPROVED
+  - Create a record in agreement table
+
+## Instruction
+Backend: https://jam.dev/c/07245f1c-816b-46f3-8654-d52c23bcdef1

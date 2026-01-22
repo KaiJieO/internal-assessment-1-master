@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "module": "CommonJS",
+    "target": "ESNext",
+    "typeRoots": ["node_modules/@types", "./src/schema"],
+    "lib": ["ESNext", "DOM", "es6", "dom", "es2015", "es2017", "esnext.asynciterable"],
+    "moduleResolution": "Node",
+    "importHelpers": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "outDir": "./dist",
+  },
+  "include": ["**/*", "./src/schema/*.d.ts"],
+  "exclude": ["node_modules"]
+}

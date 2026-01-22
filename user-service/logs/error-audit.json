@@ -1,0 +1,16 @@
+{
+    "keepSettings": {
+        "type": 1,
+        "amount": 14
+    },
+    "auditFilename": "C:\\Users\\hansh\\OneDrive\\Desktop\\internal-assessment-1\\user-service\\logs\\error-audit.json",
+    "hashType": "md5",
+    "extension": ".log",
+    "files": [
+        {
+            "date": 1739194925903,
+            "name": "C:\\Users\\hansh\\OneDrive\\Desktop\\internal-assessment-1\\user-service\\logs\\2025-02-10-error.log",
+            "hash": "07326d19748d81645689c33b76b33c6a"
+        }
+    ]
+}
